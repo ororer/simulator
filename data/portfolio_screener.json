@@ -1,5 +1,5 @@
 {
-  "cash": 1448.84,
+  "cash": 222.14,
   "initial_capital": 10000.0,
   "total_equity": 8948.17,
   "total_performance_pct": -10.52,
@@ -87,6 +87,25 @@
       "current_pnl_pct": 0.59,
       "current_value": 776.22,
       "days_active": 1
+    },
+    {
+      "ticker": "APP",
+      "entry_price": 408.9,
+      "shares": 3,
+      "stop_loss": 373.3,
+      "target_1": 472.98,
+      "target_2": 508.58,
+      "trailing_active": false,
+      "trailing_trigger": 444.5,
+      "win_probability": 0.362,
+      "expected_value": 0.02,
+      "rvol": 1.27,
+      "sector": "Communication Services",
+      "opened_at": "01/12/2026",
+      "days_active": 0,
+      "current_price": 408.9,
+      "current_pnl_pct": 0.0,
+      "current_value": 1226.7
     }
   ],
   "closed_trades": [
