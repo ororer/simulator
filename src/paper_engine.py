@@ -7,7 +7,7 @@ Mister Heavy Gamblers - Unified Trading Engine & Simulator Injector
 - Quantitative market scanner (SMA 150 anchor, Bollinger Squeeze, RVOL)
 - Monte Carlo 1,000-path scenario & probability engine
 - Portfolio injector with risk constraints (max $2,500/trade)
-- Rich Telegram trade alert broadcast
+- Rich Telegram trade alert broadcast with transparent logging
 """
 
 import os
@@ -23,6 +23,12 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 
+# Disable yfinance local SQLite caching to prevent "database is locked" errors in CI/CD
+try:
+    yf.set_tz_cache_location("/tmp/yf_cache")
+except Exception:
+    pass
+
 # ==========================================
 # PATHS & CONFIGURATION
 # ==========================================
@@ -34,7 +40,7 @@ CUSTOM_FILE = os.path.join(DATA_DIR, "portfolio_custom.json")
 SCREENER_FILE = os.path.join(DATA_DIR, "portfolio_screener.json")
 
 MAX_ALLOCATION_PER_TRADE = 2500.0  # Max USD per position
-MIN_RISK_REWARD = 2.0             # Minimum 1:2 R:R
+MIN_RISK_REWARD = 1.8             # Adjusted realistic swing R:R
 MAX_SECTOR_CONCENTRATION = 4      # Max open positions per sector
 MONTE_CARLO_SIMS = 1000           # Simulation paths
 SIMULATION_DAYS = 15              # Horizon in trading days
@@ -59,7 +65,8 @@ DEFAULT_PORTFOLIO = {
 SCAN_UNIVERSE = [
     "AAPL", "NVDA", "MSFT", "AMZN", "META", "GOOGL", "TSLA", "AVGO", "AMD",
     "PLTR", "ARM", "NET", "CRWD", "PANW", "SHOP", "NOW", "SNOW", "UBER",
-    "COIN", "MSTR", "SMCI", "APP", "CELH", "ANET", "DECK", "ONON", "CAVA"
+    "COIN", "MSTR", "SMCI", "APP", "CELH", "ANET", "DECK", "ONON", "CAVA",
+    "ROKU", "SPOT", "SQ", "AFRM", "MELI", "DASH", "SE"
 ]
 
 # ==========================================
@@ -84,7 +91,7 @@ def save_portfolio(filepath: str, data: Dict[str, Any]):
 # ==========================================
 def send_telegram_message(text: str) -> bool:
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
-        print("[TELEGRAM] Warning: TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID missing.")
+        print("[TELEGRAM] Note: TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID missing in env.")
         print(text)
         return False
 
@@ -207,6 +214,7 @@ def scan_and_evaluate(ticker: str) -> Optional[Dict[str, Any]]:
         t = yf.Ticker(ticker)
         df = t.history(period="1y", interval="1d")
         if df.empty or len(df) < 160:
+            print(f"[SCAN] {ticker}: Skipped (insufficient data, rows={len(df)})")
             return None
 
         closes = df["Close"]
@@ -215,21 +223,17 @@ def scan_and_evaluate(ticker: str) -> Optional[Dict[str, Any]]:
         volumes = df["Volume"]
         curr_price = float(closes.iloc[-1])
 
-        # SMA 150 Trend Anchor (Within 8% above SMA 150)
+        # 1. Trend Anchor: Price must be above SMA 150 (within 15% expansion range)
         sma_150 = float(closes.rolling(window=150).mean().iloc[-1])
         if curr_price < sma_150:
+            print(f"[SCAN] {ticker}: Rejected (Below SMA 150 -> Price: {curr_price:.2f}, SMA150: {sma_150:.2f})")
             return None
         dist_sma150 = (curr_price - sma_150) / sma_150
-        if dist_sma150 > 0.08:
+        if dist_sma150 > 0.15:
+            print(f"[SCAN] {ticker}: Rejected (Over-extended >15% from SMA 150 -> {dist_sma150*100:.1f}%)")
             return None
 
-        # EMA 20 & SMA 50 Alignment
-        ema_20 = float(closes.ewm(span=20, adjust=False).mean().iloc[-1])
-        sma_50 = float(closes.rolling(window=50).mean().iloc[-1])
-        if curr_price < ema_20:
-            return None
-
-        # ATR (14) & Volatility
+        # 2. ATR (14) & Volatility
         tr1 = highs - lows
         tr2 = (highs - closes.shift(1)).abs()
         tr3 = (lows - closes.shift(1)).abs()
@@ -237,18 +241,18 @@ def scan_and_evaluate(ticker: str) -> Optional[Dict[str, Any]]:
         atr_14 = float(true_range.rolling(14).mean().iloc[-1])
         daily_vol = float(closes.pct_change().dropna().tail(20).std())
 
-        # RVOL (20-day Volume)
+        # 3. RVOL (20-day Volume)
         avg_vol = float(volumes.tail(20).mean())
         curr_vol = float(volumes.iloc[-1])
         rvol = round(curr_vol / avg_vol, 2) if avg_vol > 0 else 1.0
 
-        # Bollinger Squeeze Check
+        # 4. Bollinger Squeeze Check
         roll_mean = closes.rolling(20).mean()
         roll_std = closes.rolling(20).std()
         bb_width = (roll_mean + 2 * roll_std - (roll_mean - 2 * roll_std)) / roll_mean
-        is_squeeze = bool(bb_width.iloc[-1] <= bb_width.tail(20).dropna().min() * 1.08)
+        is_squeeze = bool(bb_width.iloc[-1] <= bb_width.tail(20).dropna().min() * 1.12)
 
-        # Risk & Reward Calculation
+        # 5. Risk & Reward Calculation
         stop_dist = max(atr_14 * 1.5, curr_price * 0.025)
         stop_loss = round(curr_price - stop_dist, 2)
         risk = curr_price - stop_loss
@@ -256,17 +260,19 @@ def scan_and_evaluate(ticker: str) -> Optional[Dict[str, Any]]:
             return None
 
         target_1 = round(curr_price + (risk * MIN_RISK_REWARD), 2)
-        target_2 = round(curr_price + (risk * 3.2), 2)
+        target_2 = round(curr_price + (risk * 2.8), 2)
         trailing_trigger = round(curr_price + risk, 2)
 
-        # Monte Carlo Simulation
+        # 6. Monte Carlo Simulation (Calibrated Threshold: Win Prob >= 48%, EV > 0.0)
         mc = run_monte_carlo(curr_price, stop_loss, target_1, daily_vol)
-        if mc["win_prob"] < 0.52 or mc["ev_ratio"] <= 0.1:
+        if mc["win_prob"] < 0.48 or mc["ev_ratio"] <= 0.0:
+            print(f"[SCAN] {ticker}: Rejected by Monte Carlo (Win: {mc['win_prob']*100:.1f}%, EV: {mc['ev_ratio']}R)")
             return None
 
         # Position Sizing
         shares = int(MAX_ALLOCATION_PER_TRADE // curr_price)
         if shares <= 0:
+            print(f"[SCAN] {ticker}: Share price exceeds allocation limit.")
             return None
         allocated = round(shares * curr_price, 2)
 
@@ -290,7 +296,6 @@ def scan_and_evaluate(ticker: str) -> Optional[Dict[str, Any]]:
             "rvol": rvol,
             "is_squeeze": is_squeeze,
             "sma_150": round(sma_150, 2),
-            "ema_20": round(ema_20, 2),
             "sector": sector
         }
     except Exception as err:
@@ -446,11 +451,11 @@ def process_single_portfolio(portfolio, raw_data, spy_perf, current_spy, now_dt,
 # INJECTION & TELEGRAM BROADCAST
 # ==========================================
 def inject_candidate_trade(trade: Dict[str, Any], screener_port: Dict[str, Any], now_str: str, macro: Dict[str, Any]) -> bool:
-    """Injects candidate into Screener Portfolio if risk & sector rules pass."""
     open_pos = screener_port.get("open_positions", [])
     cash = float(screener_port.get("cash", 0.0))
 
     if any(p.get("ticker") == trade["ticker"] for p in open_pos):
+        print(f"[INJECT] {trade['ticker']} is already active in portfolio.")
         return False
 
     same_sector_count = sum(1 for p in open_pos if p.get("sector") == trade["sector"])
@@ -463,7 +468,6 @@ def inject_candidate_trade(trade: Dict[str, Any], screener_port: Dict[str, Any],
         print(f"[INJECT] Insufficient cash for {trade['ticker']}. Required: ${required_cash}, Available: ${cash}")
         return False
 
-    # Deduct cash & append trade
     screener_port["cash"] = round(cash - required_cash, 2)
     new_pos = {
         "ticker": trade["ticker"],
@@ -487,7 +491,6 @@ def inject_candidate_trade(trade: Dict[str, Any], screener_port: Dict[str, Any],
     open_pos.append(new_pos)
     screener_port["open_positions"] = open_pos
 
-    # Broadcast to Telegram
     squeeze_badge = "🔥 <b>Bollinger Squeeze</b>" if trade["is_squeeze"] else "⚡ <b>Momentum Breakout</b>"
     win_pct = int(trade["win_probability"] * 100)
     msg = (
@@ -496,7 +499,7 @@ def inject_candidate_trade(trade: Dict[str, Any], screener_port: Dict[str, Any],
         f"מצב טכני: {squeeze_badge} | RVOL: <code>{trade['rvol']}x</code>\n\n"
         f"📊 <b>תוכנית פעולה וניהול סיכונים:</b>\n"
         f"• כניסה: <b>${trade['entry_price']}</b>\n"
-        f"• יעד 1 (1:2.0): <b>${trade['target_1']}</b>\n"
+        f"• יעד 1 (1:{MIN_RISK_REWARD:.1f}): <b>${trade['target_1']}</b>\n"
         f"• יעד 2 (פיבונאצ'י): <b>${trade['target_2']}</b>\n"
         f"• סטופ-לוס (ATR): <b>${trade['stop_loss']}</b>\n"
         f"• טריילינג סטופ מופעל ב: <b>${trade['trailing_trigger']}</b>\n\n"
@@ -574,6 +577,8 @@ def update_all_portfolios():
 
     if candidates:
         inject_candidate_trade(candidates[0], updated_screener, now_str, macro)
+    else:
+        print("[SCAN] No candidates passed the calibrated criteria in this run.")
 
     # Re-save Screener Portfolio after possible injection
     save_portfolio(SCREENER_FILE, updated_screener)
