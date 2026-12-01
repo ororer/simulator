@@ -1,8 +1,8 @@
 {
-  "cash": 213.71,
+  "cash": 1448.84,
   "initial_capital": 10000.0,
-  "total_equity": 8894.02,
-  "total_performance_pct": -11.06,
+  "total_equity": 8948.17,
+  "total_performance_pct": -10.52,
   "open_positions": [
     {
       "ticker": "AAPL",
@@ -13,24 +13,24 @@
       "target_2": 393.07,
       "opened_at": "23/11/2026",
       "trailing_active": false,
-      "current_price": 358.5400085449219,
-      "current_pnl_pct": 2.24,
-      "current_value": 2509.78,
-      "days_active": 5
+      "current_price": 354.0,
+      "current_pnl_pct": 0.94,
+      "current_value": 2478.0,
+      "days_active": 8
     },
     {
       "ticker": "TSLA",
-      "shares": 6,
+      "shares": 3,
       "entry_price": 378.05,
-      "stop_loss": 344.39,
+      "stop_loss": 378.05,
       "target_1": 411.71,
       "target_2": 462.2,
       "opened_at": "23/11/2026",
-      "trailing_active": false,
-      "current_price": 400.0,
-      "current_pnl_pct": 5.81,
-      "current_value": 2400.0,
-      "days_active": 5
+      "trailing_active": true,
+      "current_price": 413.7300109863281,
+      "current_pnl_pct": 9.44,
+      "current_value": 1241.19,
+      "days_active": 8
     },
     {
       "ticker": "ROKU",
@@ -55,10 +55,10 @@
       "target_2": 19.31,
       "opened_at": "28/11/2026",
       "trailing_active": false,
-      "current_price": 14.4399995803833,
-      "current_pnl_pct": -0.0,
-      "current_value": 837.52,
-      "days_active": 0
+      "current_price": 14.600000381469727,
+      "current_pnl_pct": 1.11,
+      "current_value": 846.8,
+      "days_active": 3
     },
     {
       "ticker": "ABNB",
@@ -69,10 +69,10 @@
       "target_2": 209.49,
       "opened_at": "28/11/2026",
       "trailing_active": false,
-      "current_price": 179.16000366210938,
-      "current_pnl_pct": 0.0,
-      "current_value": 716.64,
-      "days_active": 0
+      "current_price": 178.11000061035156,
+      "current_pnl_pct": -0.59,
+      "current_value": 712.44,
+      "days_active": 3
     },
     {
       "ticker": "AMZN",
@@ -83,10 +83,10 @@
       "target_2": 302.33,
       "opened_at": "30/11/2026",
       "trailing_active": false,
-      "current_price": 257.23,
-      "current_pnl_pct": 0.0,
-      "current_value": 771.69,
-      "days_active": 0
+      "current_price": 258.739990234375,
+      "current_pnl_pct": 0.59,
+      "current_value": 776.22,
+      "days_active": 1
     }
   ],
   "closed_trades": [
@@ -848,12 +848,23 @@
       "reason": "STOP_LOSS",
       "opened_at": "24/11/2026",
       "closed_at": "26/11/2026"
+    },
+    {
+      "ticker": "TSLA",
+      "entry_price": 378.05,
+      "exit_price": 411.71,
+      "shares": 3,
+      "pnl": 100.98,
+      "pnl_pct": 8.9,
+      "reason": "TARGET_1_HALF",
+      "opened_at": "23/11/2026",
+      "closed_at": "01/12/2026"
     }
   ],
   "benchmark": {
     "start_price": 765.6099853515625,
-    "current_price": 728.3200073242188,
-    "performance_pct": -4.87
+    "current_price": 732.9199829101562,
+    "performance_pct": -4.27
   },
-  "last_updated": "28/11/2026"
+  "last_updated": "01/12/2026"
 }
