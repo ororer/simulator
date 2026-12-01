@@ -116,7 +116,7 @@
       "target_2": 69.62,
       "opened_at": "01/12/2026",
       "trailing_active": false,
-      "current_price": 56.77,
+      "current_price": 56.77000045776367,
       "current_pnl_pct": 0.0,
       "current_value": 56.77,
       "days_active": 0
@@ -130,8 +130,8 @@
       "target_2": 46.34,
       "opened_at": "01/12/2026",
       "trailing_active": false,
-      "current_price": 41.14,
-      "current_pnl_pct": 0.0,
+      "current_price": 41.13999938964844,
+      "current_pnl_pct": -0.0,
       "current_value": 41.14,
       "days_active": 0
     }
