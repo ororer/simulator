@@ -16,7 +16,7 @@
       "current_price": 346.8500061035156,
       "current_pnl_pct": -1.09,
       "current_value": 2427.95,
-      "days_active": 10
+      "days_active": 11
     },
     {
       "ticker": "TSLA",
@@ -30,7 +30,7 @@
       "current_price": 424.760009765625,
       "current_pnl_pct": 12.36,
       "current_value": 1274.28,
-      "days_active": 10
+      "days_active": 11
     },
     {
       "ticker": "ROKU",
@@ -44,7 +44,7 @@
       "current_price": 160.52000427246094,
       "current_pnl_pct": 0.0,
       "current_value": 1444.68,
-      "days_active": 8
+      "days_active": 9
     },
     {
       "ticker": "TTD",
@@ -58,7 +58,7 @@
       "current_price": 14.779999732971191,
       "current_pnl_pct": 2.35,
       "current_value": 857.24,
-      "days_active": 5
+      "days_active": 6
     },
     {
       "ticker": "ABNB",
@@ -72,7 +72,7 @@
       "current_price": 182.17999267578125,
       "current_pnl_pct": 1.69,
       "current_value": 728.72,
-      "days_active": 5
+      "days_active": 6
     },
     {
       "ticker": "AMZN",
@@ -86,7 +86,7 @@
       "current_price": 258.7799987792969,
       "current_pnl_pct": 0.6,
       "current_value": 776.34,
-      "days_active": 3
+      "days_active": 4
     },
     {
       "ticker": "APP",
@@ -102,7 +102,7 @@
       "rvol": 1.27,
       "sector": "Communication Services",
       "opened_at": "01/12/2026",
-      "days_active": 2,
+      "days_active": 3,
       "current_price": 400.8299865722656,
       "current_pnl_pct": -1.97,
       "current_value": 1202.49
@@ -116,10 +116,10 @@
       "target_2": 69.62,
       "opened_at": "01/12/2026",
       "trailing_active": true,
-      "current_price": 61.959999084472656,
-      "current_pnl_pct": 9.14,
-      "current_value": 61.96,
-      "days_active": 2
+      "current_price": 61.970001220703125,
+      "current_pnl_pct": 9.16,
+      "current_value": 61.97,
+      "days_active": 3
     },
     {
       "ticker": "NVO",
@@ -130,10 +130,10 @@
       "target_2": 46.34,
       "opened_at": "01/12/2026",
       "trailing_active": false,
-      "current_price": 41.59400177001953,
-      "current_pnl_pct": 1.1,
-      "current_value": 41.59,
-      "days_active": 2
+      "current_price": 41.58000183105469,
+      "current_pnl_pct": 1.07,
+      "current_value": 41.58,
+      "days_active": 3
     }
   ],
   "closed_trades": [
@@ -910,8 +910,8 @@
   ],
   "benchmark": {
     "start_price": 765.6099853515625,
-    "current_price": 739.27001953125,
-    "performance_pct": -3.44
+    "current_price": 739.1799926757812,
+    "performance_pct": -3.45
   },
-  "last_updated": "03/12/2026"
+  "last_updated": "04/12/2026"
 }
