@@ -1,37 +1,9 @@
 {
-  "cash": 124.23,
+  "cash": 3704.6,
   "initial_capital": 10000.0,
-  "total_equity": 8839.2,
-  "total_performance_pct": -11.61,
+  "total_equity": 8743.85,
+  "total_performance_pct": -12.56,
   "open_positions": [
-    {
-      "ticker": "AAPL",
-      "shares": 7,
-      "entry_price": 350.69,
-      "stop_loss": 333.74,
-      "target_1": 367.64,
-      "target_2": 393.07,
-      "opened_at": "23/11/2026",
-      "trailing_active": false,
-      "current_price": 345.8699951171875,
-      "current_pnl_pct": -1.37,
-      "current_value": 2421.09,
-      "days_active": 12
-    },
-    {
-      "ticker": "TSLA",
-      "shares": 3,
-      "entry_price": 378.05,
-      "stop_loss": 378.05,
-      "target_1": 411.71,
-      "target_2": 462.2,
-      "opened_at": "23/11/2026",
-      "trailing_active": true,
-      "current_price": 410.6499938964844,
-      "current_pnl_pct": 8.62,
-      "current_value": 1231.95,
-      "days_active": 12
-    },
     {
       "ticker": "ROKU",
       "shares": 9,
@@ -44,7 +16,7 @@
       "current_price": 160.52000427246094,
       "current_pnl_pct": 0.0,
       "current_value": 1444.68,
-      "days_active": 10
+      "days_active": 13
     },
     {
       "ticker": "TTD",
@@ -55,10 +27,10 @@
       "target_2": 19.31,
       "opened_at": "28/11/2026",
       "trailing_active": false,
-      "current_price": 14.970000267028809,
-      "current_pnl_pct": 3.67,
-      "current_value": 868.26,
-      "days_active": 7
+      "current_price": 14.1899995803833,
+      "current_pnl_pct": -1.73,
+      "current_value": 823.02,
+      "days_active": 10
     },
     {
       "ticker": "ABNB",
@@ -69,10 +41,10 @@
       "target_2": 209.49,
       "opened_at": "28/11/2026",
       "trailing_active": false,
-      "current_price": 180.4600067138672,
-      "current_pnl_pct": 0.73,
-      "current_value": 721.84,
-      "days_active": 7
+      "current_price": 184.17999267578125,
+      "current_pnl_pct": 2.8,
+      "current_value": 736.72,
+      "days_active": 10
     },
     {
       "ticker": "AMZN",
@@ -83,10 +55,10 @@
       "target_2": 302.33,
       "opened_at": "30/11/2026",
       "trailing_active": false,
-      "current_price": 254.52000427246094,
-      "current_pnl_pct": -1.05,
-      "current_value": 763.56,
-      "days_active": 5
+      "current_price": 255.25999450683594,
+      "current_pnl_pct": -0.77,
+      "current_value": 765.78,
+      "days_active": 8
     },
     {
       "ticker": "APP",
@@ -102,10 +74,10 @@
       "rvol": 1.27,
       "sector": "Communication Services",
       "opened_at": "01/12/2026",
-      "days_active": 4,
-      "current_price": 387.489990234375,
-      "current_pnl_pct": -5.24,
-      "current_value": 1162.47
+      "days_active": 7,
+      "current_price": 389.0400085449219,
+      "current_pnl_pct": -4.86,
+      "current_value": 1167.12
     },
     {
       "ticker": "CAVA",
@@ -116,10 +88,10 @@
       "target_2": 69.62,
       "opened_at": "01/12/2026",
       "trailing_active": true,
-      "current_price": 59.88999938964844,
-      "current_pnl_pct": 5.5,
-      "current_value": 59.89,
-      "days_active": 4
+      "current_price": 61.02000045776367,
+      "current_pnl_pct": 7.49,
+      "current_value": 61.02,
+      "days_active": 7
     },
     {
       "ticker": "NVO",
@@ -130,10 +102,10 @@
       "target_2": 46.34,
       "opened_at": "01/12/2026",
       "trailing_active": false,
-      "current_price": 41.22999954223633,
-      "current_pnl_pct": 0.22,
-      "current_value": 41.23,
-      "days_active": 4
+      "current_price": 40.90999984741211,
+      "current_pnl_pct": -0.56,
+      "current_value": 40.91,
+      "days_active": 7
     }
   ],
   "closed_trades": [
@@ -906,12 +878,34 @@
       "reason": "TARGET_1_HALF",
       "opened_at": "23/11/2026",
       "closed_at": "01/12/2026"
+    },
+    {
+      "ticker": "AAPL",
+      "entry_price": 350.69,
+      "exit_price": 349.4599914550781,
+      "shares": 7,
+      "pnl": -8.61,
+      "pnl_pct": -0.35,
+      "reason": "TIME_STOP_EXPIRED",
+      "opened_at": "23/11/2026",
+      "closed_at": "08/12/2026"
+    },
+    {
+      "ticker": "TSLA",
+      "entry_price": 378.05,
+      "exit_price": 378.05,
+      "shares": 3,
+      "pnl": 0.0,
+      "pnl_pct": 0.0,
+      "reason": "STOP_LOSS",
+      "opened_at": "23/11/2026",
+      "closed_at": "08/12/2026"
     }
   ],
   "benchmark": {
     "start_price": 765.6099853515625,
-    "current_price": 728.0800170898438,
-    "performance_pct": -4.9
+    "current_price": 721.1400146484375,
+    "performance_pct": -5.81
   },
-  "last_updated": "05/12/2026"
+  "last_updated": "08/12/2026"
 }
