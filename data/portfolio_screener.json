@@ -1,8 +1,8 @@
 {
   "cash": 3704.6,
   "initial_capital": 10000.0,
-  "total_equity": 8743.85,
-  "total_performance_pct": -12.56,
+  "total_equity": 8963.16,
+  "total_performance_pct": -10.37,
   "open_positions": [
     {
       "ticker": "ROKU",
@@ -16,7 +16,7 @@
       "current_price": 160.52000427246094,
       "current_pnl_pct": 0.0,
       "current_value": 1444.68,
-      "days_active": 13
+      "days_active": 14
     },
     {
       "ticker": "TTD",
@@ -27,10 +27,10 @@
       "target_2": 19.31,
       "opened_at": "28/11/2026",
       "trailing_active": false,
-      "current_price": 14.1899995803833,
-      "current_pnl_pct": -1.73,
-      "current_value": 823.02,
-      "days_active": 10
+      "current_price": 15.350000381469727,
+      "current_pnl_pct": 6.3,
+      "current_value": 890.3,
+      "days_active": 11
     },
     {
       "ticker": "ABNB",
@@ -41,10 +41,10 @@
       "target_2": 209.49,
       "opened_at": "28/11/2026",
       "trailing_active": false,
-      "current_price": 184.17999267578125,
-      "current_pnl_pct": 2.8,
-      "current_value": 736.72,
-      "days_active": 10
+      "current_price": 185.75999450683594,
+      "current_pnl_pct": 3.68,
+      "current_value": 743.04,
+      "days_active": 11
     },
     {
       "ticker": "AMZN",
@@ -55,10 +55,10 @@
       "target_2": 302.33,
       "opened_at": "30/11/2026",
       "trailing_active": false,
-      "current_price": 255.25999450683594,
-      "current_pnl_pct": -0.77,
-      "current_value": 765.78,
-      "days_active": 8
+      "current_price": 259.42999267578125,
+      "current_pnl_pct": 0.86,
+      "current_value": 778.29,
+      "days_active": 9
     },
     {
       "ticker": "APP",
@@ -74,10 +74,10 @@
       "rvol": 1.27,
       "sector": "Communication Services",
       "opened_at": "01/12/2026",
-      "days_active": 7,
-      "current_price": 389.0400085449219,
-      "current_pnl_pct": -4.86,
-      "current_value": 1167.12
+      "days_active": 8,
+      "current_price": 433.3800048828125,
+      "current_pnl_pct": 5.99,
+      "current_value": 1300.14
     },
     {
       "ticker": "CAVA",
@@ -88,10 +88,10 @@
       "target_2": 69.62,
       "opened_at": "01/12/2026",
       "trailing_active": true,
-      "current_price": 61.02000045776367,
-      "current_pnl_pct": 7.49,
-      "current_value": 61.02,
-      "days_active": 7
+      "current_price": 61.369998931884766,
+      "current_pnl_pct": 8.1,
+      "current_value": 61.37,
+      "days_active": 8
     },
     {
       "ticker": "NVO",
@@ -102,10 +102,10 @@
       "target_2": 46.34,
       "opened_at": "01/12/2026",
       "trailing_active": false,
-      "current_price": 40.90999984741211,
-      "current_pnl_pct": -0.56,
-      "current_value": 40.91,
-      "days_active": 7
+      "current_price": 40.7400016784668,
+      "current_pnl_pct": -0.97,
+      "current_value": 40.74,
+      "days_active": 8
     }
   ],
   "closed_trades": [
@@ -904,8 +904,8 @@
   ],
   "benchmark": {
     "start_price": 765.6099853515625,
-    "current_price": 721.1400146484375,
-    "performance_pct": -5.81
+    "current_price": 724.3599853515625,
+    "performance_pct": -5.39
   },
-  "last_updated": "08/12/2026"
+  "last_updated": "09/12/2026"
 }
