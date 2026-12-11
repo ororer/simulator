@@ -49,12 +49,12 @@
   ],
   "benchmark": {
     "start_price": 771.3499755859375,
-    "current_price": 724.75,
-    "performance_pct": -6.04
+    "current_price": 703.5,
+    "performance_pct": -8.8
   },
   "open_positions": [],
   "closed_trades": [],
   "total_equity": 3305.88,
   "total_performance_pct": -66.94,
-  "last_updated": "10/12/2026"
+  "last_updated": "11/12/2026"
 }
