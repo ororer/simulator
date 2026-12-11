@@ -1,5 +1,5 @@
 {
-  "cash": 4087.18,
+  "cash": 1705.54,
   "initial_capital": 10000.0,
   "total_equity": 8908.79,
   "total_performance_pct": -10.91,
@@ -106,6 +106,25 @@
       "current_pnl_pct": -1.39,
       "current_value": 40.57,
       "days_active": 10
+    },
+    {
+      "ticker": "CVX",
+      "shares": 12,
+      "entry_price": 198.47,
+      "stop_loss": 191.9,
+      "target_1": 210.3,
+      "target_2": 216.87,
+      "trailing_active": false,
+      "trailing_trigger": 205.04,
+      "win_probability": 0.404,
+      "expected_value": 0.13,
+      "rvol": 1.37,
+      "sector": "Energy & Utilities",
+      "opened_at": "11/12/2026",
+      "days_active": 0,
+      "current_price": 198.47,
+      "current_pnl_pct": 0.0,
+      "current_value": 2381.64
     }
   ],
   "closed_trades": [
