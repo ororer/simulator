@@ -1,8 +1,8 @@
 {
-  "cash": 1960.05,
+  "cash": NaN,
   "initial_capital": 10000.0,
-  "total_equity": 8854.14,
-  "total_performance_pct": -11.46,
+  "total_equity": NaN,
+  "total_performance_pct": NaN,
   "open_positions": [
     {
       "ticker": "ROKU",
@@ -19,58 +19,6 @@
       "days_active": 14
     },
     {
-      "ticker": "APP",
-      "entry_price": 408.9,
-      "shares": 3,
-      "stop_loss": 373.3,
-      "target_1": 472.98,
-      "target_2": 508.58,
-      "trailing_active": false,
-      "trailing_trigger": 444.5,
-      "win_probability": 0.362,
-      "expected_value": 0.02,
-      "rvol": 1.27,
-      "sector": "Communication Services",
-      "opened_at": "01/12/2026",
-      "days_active": 14,
-      "current_price": 432.010009765625,
-      "current_pnl_pct": 5.65,
-      "current_value": 1296.03
-    },
-    {
-      "ticker": "NVO",
-      "shares": 1,
-      "entry_price": 41.14,
-      "stop_loss": 39.06,
-      "target_1": 43.22,
-      "target_2": 46.34,
-      "opened_at": "01/12/2026",
-      "trailing_active": false,
-      "current_price": 39.17499923706055,
-      "current_pnl_pct": -4.78,
-      "current_value": 39.17,
-      "days_active": 14
-    },
-    {
-      "ticker": "CVX",
-      "shares": 12,
-      "entry_price": 198.47,
-      "stop_loss": 191.9,
-      "target_1": 210.3,
-      "target_2": 216.87,
-      "trailing_active": false,
-      "trailing_trigger": 205.04,
-      "win_probability": 0.404,
-      "expected_value": 0.13,
-      "rvol": 1.37,
-      "sector": "Energy & Utilities",
-      "opened_at": "11/12/2026",
-      "days_active": 4,
-      "current_price": 194.89999389648438,
-      "current_pnl_pct": -1.8,
-      "current_value": 2338.8
-    },
-    {
       "ticker": "META",
       "shares": 1,
       "entry_price": 647.97,
@@ -79,23 +27,23 @@
       "target_2": 749.53,
       "opened_at": "16/12/2026",
       "trailing_active": false,
-      "current_price": 647.97,
-      "current_pnl_pct": 0.0,
-      "current_value": 647.97,
+      "current_price": NaN,
+      "current_pnl_pct": NaN,
+      "current_value": NaN,
       "days_active": 0
     },
     {
       "ticker": "SHOP",
-      "shares": 8,
+      "shares": 4,
       "entry_price": 140.93,
       "stop_loss": 140.93,
       "target_1": 163.5,
       "target_2": 176.04,
       "opened_at": "16/12/2026",
-      "trailing_active": false,
-      "current_price": 140.93,
-      "current_pnl_pct": 0.0,
-      "current_value": 1127.44,
+      "trailing_active": true,
+      "current_price": NaN,
+      "current_pnl_pct": NaN,
+      "current_value": NaN,
       "days_active": 0
     }
   ],
@@ -946,12 +894,56 @@
       "reason": "STOP_LOSS",
       "opened_at": "01/12/2026",
       "closed_at": "15/12/2026"
+    },
+    {
+      "ticker": "APP",
+      "entry_price": 408.9,
+      "exit_price": NaN,
+      "shares": 3,
+      "pnl": NaN,
+      "pnl_pct": NaN,
+      "reason": "TIME_STOP_EXPIRED",
+      "opened_at": "01/12/2026",
+      "closed_at": "16/12/2026"
+    },
+    {
+      "ticker": "NVO",
+      "entry_price": 41.14,
+      "exit_price": NaN,
+      "shares": 1,
+      "pnl": NaN,
+      "pnl_pct": NaN,
+      "reason": "TIME_STOP_EXPIRED",
+      "opened_at": "01/12/2026",
+      "closed_at": "16/12/2026"
+    },
+    {
+      "ticker": "CVX",
+      "entry_price": 198.47,
+      "exit_price": 191.9,
+      "shares": 12,
+      "pnl": -78.84,
+      "pnl_pct": -3.31,
+      "reason": "STOP_LOSS",
+      "opened_at": "11/12/2026",
+      "closed_at": "16/12/2026"
+    },
+    {
+      "ticker": "SHOP",
+      "entry_price": 140.93,
+      "exit_price": 163.5,
+      "shares": 4,
+      "pnl": 90.28,
+      "pnl_pct": 16.02,
+      "reason": "TARGET_1_HALF",
+      "opened_at": "16/12/2026",
+      "closed_at": "16/12/2026"
     }
   ],
   "benchmark": {
     "start_price": 765.6099853515625,
-    "current_price": 695.1900024414062,
-    "performance_pct": -9.2
+    "current_price": 697.4299926757812,
+    "performance_pct": -8.91
   },
-  "last_updated": "15/12/2026"
+  "last_updated": "16/12/2026"
 }
