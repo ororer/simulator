@@ -83,6 +83,25 @@
       "current_price": 182.21,
       "current_pnl_pct": 0.0,
       "current_value": 2368.73
+    },
+    {
+      "ticker": "SPOT",
+      "shares": 4,
+      "entry_price": 582.15,
+      "stop_loss": 553.54,
+      "target_1": 633.65,
+      "target_2": 662.26,
+      "trailing_active": false,
+      "trailing_trigger": 610.76,
+      "win_probability": 0.432,
+      "expected_value": 0.21,
+      "rvol": 1.99,
+      "sector": "Communication",
+      "opened_at": "17/12/2026",
+      "days_active": 0,
+      "current_price": 582.15,
+      "current_pnl_pct": 0.0,
+      "current_value": 2328.6
     }
   ],
   "closed_trades": [
