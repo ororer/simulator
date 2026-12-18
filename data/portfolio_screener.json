@@ -27,10 +27,10 @@
       "target_2": 749.53,
       "opened_at": "16/12/2026",
       "trailing_active": false,
-      "current_price": NaN,
-      "current_pnl_pct": NaN,
-      "current_value": NaN,
-      "days_active": 1
+      "current_price": 703.7999877929688,
+      "current_pnl_pct": 8.62,
+      "current_value": 703.8,
+      "days_active": 2
     },
     {
       "ticker": "SHOP",
@@ -41,10 +41,10 @@
       "target_2": 176.04,
       "opened_at": "16/12/2026",
       "trailing_active": true,
-      "current_price": NaN,
-      "current_pnl_pct": NaN,
-      "current_value": NaN,
-      "days_active": 1
+      "current_price": 166.6300048828125,
+      "current_pnl_pct": 18.24,
+      "current_value": 666.52,
+      "days_active": 2
     },
     {
       "ticker": "LLY",
@@ -60,10 +60,10 @@
       "rvol": 1.06,
       "sector": "Healthcare",
       "opened_at": "17/12/2026",
-      "days_active": 0,
-      "current_price": 1331.11,
-      "current_pnl_pct": 0.0,
-      "current_value": 1331.11
+      "days_active": 1,
+      "current_price": 1325.0,
+      "current_pnl_pct": -0.46,
+      "current_value": 1325.0
     },
     {
       "ticker": "ABNB",
@@ -79,10 +79,10 @@
       "rvol": 0.97,
       "sector": "Consumer Discretionary",
       "opened_at": "17/12/2026",
-      "days_active": 0,
-      "current_price": 182.21,
-      "current_pnl_pct": 0.0,
-      "current_value": 2368.73
+      "days_active": 1,
+      "current_price": 182.4499969482422,
+      "current_pnl_pct": 0.13,
+      "current_value": 2371.85
     },
     {
       "ticker": "SPOT",
@@ -98,8 +98,8 @@
       "rvol": 1.99,
       "sector": "Communication",
       "opened_at": "17/12/2026",
-      "days_active": 0,
-      "current_price": 582.15,
+      "days_active": 1,
+      "current_price": 582.1500244140625,
       "current_pnl_pct": 0.0,
       "current_value": 2328.6
     }
@@ -999,8 +999,8 @@
   ],
   "benchmark": {
     "start_price": 765.6099853515625,
-    "current_price": 688.5700073242188,
-    "performance_pct": -10.06
+    "current_price": 719.1400146484375,
+    "performance_pct": -6.07
   },
-  "last_updated": "17/12/2026"
+  "last_updated": "18/12/2026"
 }
