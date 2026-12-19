@@ -22,15 +22,15 @@
       "ticker": "META",
       "shares": 1,
       "entry_price": 647.97,
-      "stop_loss": 611.7,
+      "stop_loss": 647.97,
       "target_1": 713.26,
       "target_2": 749.53,
       "opened_at": "16/12/2026",
-      "trailing_active": false,
-      "current_price": 703.7999877929688,
-      "current_pnl_pct": 8.62,
-      "current_value": 703.8,
-      "days_active": 2
+      "trailing_active": true,
+      "current_price": 712.4600219726562,
+      "current_pnl_pct": 9.95,
+      "current_value": 712.46,
+      "days_active": 3
     },
     {
       "ticker": "SHOP",
@@ -41,10 +41,10 @@
       "target_2": 176.04,
       "opened_at": "16/12/2026",
       "trailing_active": true,
-      "current_price": 166.6300048828125,
-      "current_pnl_pct": 18.24,
-      "current_value": 666.52,
-      "days_active": 2
+      "current_price": 165.7100067138672,
+      "current_pnl_pct": 17.58,
+      "current_value": 662.84,
+      "days_active": 3
     },
     {
       "ticker": "LLY",
@@ -60,10 +60,10 @@
       "rvol": 1.06,
       "sector": "Healthcare",
       "opened_at": "17/12/2026",
-      "days_active": 1,
-      "current_price": 1325.0,
-      "current_pnl_pct": -0.46,
-      "current_value": 1325.0
+      "days_active": 2,
+      "current_price": 1315.0,
+      "current_pnl_pct": -1.21,
+      "current_value": 1315.0
     },
     {
       "ticker": "ABNB",
@@ -79,10 +79,10 @@
       "rvol": 0.97,
       "sector": "Consumer Discretionary",
       "opened_at": "17/12/2026",
-      "days_active": 1,
-      "current_price": 182.4499969482422,
-      "current_pnl_pct": 0.13,
-      "current_value": 2371.85
+      "days_active": 2,
+      "current_price": 184.3699951171875,
+      "current_pnl_pct": 1.19,
+      "current_value": 2396.81
     },
     {
       "ticker": "SPOT",
@@ -98,10 +98,10 @@
       "rvol": 1.99,
       "sector": "Communication",
       "opened_at": "17/12/2026",
-      "days_active": 1,
-      "current_price": 582.1500244140625,
-      "current_pnl_pct": 0.0,
-      "current_value": 2328.6
+      "days_active": 2,
+      "current_price": 598.7899780273438,
+      "current_pnl_pct": 2.86,
+      "current_value": 2395.16
     }
   ],
   "closed_trades": [
@@ -999,8 +999,8 @@
   ],
   "benchmark": {
     "start_price": 765.6099853515625,
-    "current_price": 719.1400146484375,
-    "performance_pct": -6.07
+    "current_price": 727.3900146484375,
+    "performance_pct": -4.99
   },
-  "last_updated": "18/12/2026"
+  "last_updated": "19/12/2026"
 }
