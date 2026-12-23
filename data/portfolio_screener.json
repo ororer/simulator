@@ -121,6 +121,25 @@
       "current_price": 658.99,
       "current_pnl_pct": 0.0,
       "current_value": 1976.97
+    },
+    {
+      "ticker": "SNOW",
+      "shares": 8,
+      "entry_price": 294.59,
+      "stop_loss": 268.7,
+      "target_1": 341.19,
+      "target_2": 367.08,
+      "trailing_active": false,
+      "trailing_trigger": 320.48,
+      "win_probability": 0.421,
+      "expected_value": 0.18,
+      "rvol": 0.44,
+      "sector": "Technology",
+      "opened_at": "23/12/2026",
+      "days_active": 0,
+      "current_price": 294.59,
+      "current_pnl_pct": 0.0,
+      "current_value": 2356.72
     }
   ],
   "closed_trades": [
