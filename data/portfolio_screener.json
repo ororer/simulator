@@ -30,7 +30,7 @@
       "current_price": NaN,
       "current_pnl_pct": NaN,
       "current_value": NaN,
-      "days_active": 8
+      "days_active": 9
     },
     {
       "ticker": "LLY",
@@ -46,7 +46,7 @@
       "rvol": 1.06,
       "sector": "Healthcare",
       "opened_at": "17/12/2026",
-      "days_active": 7,
+      "days_active": 8,
       "current_price": NaN,
       "current_pnl_pct": NaN,
       "current_value": NaN
@@ -65,7 +65,7 @@
       "rvol": 0.97,
       "sector": "Consumer Discretionary",
       "opened_at": "17/12/2026",
-      "days_active": 7,
+      "days_active": 8,
       "current_price": NaN,
       "current_pnl_pct": NaN,
       "current_value": NaN
@@ -84,7 +84,7 @@
       "rvol": 1.99,
       "sector": "Communication",
       "opened_at": "17/12/2026",
-      "days_active": 7,
+      "days_active": 8,
       "current_price": NaN,
       "current_pnl_pct": NaN,
       "current_value": NaN
@@ -103,7 +103,7 @@
       "rvol": 0.97,
       "sector": "Financials",
       "opened_at": "22/12/2026",
-      "days_active": 2,
+      "days_active": 3,
       "current_price": NaN,
       "current_pnl_pct": NaN,
       "current_value": NaN
@@ -122,7 +122,7 @@
       "rvol": 0.44,
       "sector": "Technology",
       "opened_at": "23/12/2026",
-      "days_active": 1,
+      "days_active": 2,
       "current_price": NaN,
       "current_pnl_pct": NaN,
       "current_value": NaN
@@ -142,9 +142,9 @@
       "sector": "Healthcare",
       "opened_at": "25/12/2026",
       "days_active": 0,
-      "current_price": 438.28,
-      "current_pnl_pct": 0.0,
-      "current_value": 2191.4
+      "current_price": NaN,
+      "current_pnl_pct": NaN,
+      "current_value": NaN
     },
     {
       "ticker": "AMZN",
@@ -161,9 +161,9 @@
       "sector": "Consumer Discretionary",
       "opened_at": "25/12/2026",
       "days_active": 0,
-      "current_price": 274.21,
-      "current_pnl_pct": 0.0,
-      "current_value": 2467.89
+      "current_price": NaN,
+      "current_pnl_pct": NaN,
+      "current_value": NaN
     }
   ],
   "closed_trades": [
@@ -1072,8 +1072,8 @@
   ],
   "benchmark": {
     "start_price": 765.6099853515625,
-    "current_price": 728.7000122070312,
-    "performance_pct": -4.82
+    "current_price": 734.4400024414062,
+    "performance_pct": -4.07
   },
-  "last_updated": "24/12/2026"
+  "last_updated": "25/12/2026"
 }
