@@ -27,10 +27,10 @@
       "target_2": 749.53,
       "opened_at": "16/12/2026",
       "trailing_active": true,
-      "current_price": NaN,
-      "current_pnl_pct": NaN,
-      "current_value": NaN,
-      "days_active": 9
+      "current_price": 736.8900146484375,
+      "current_pnl_pct": 13.72,
+      "current_value": 736.89,
+      "days_active": 10
     },
     {
       "ticker": "LLY",
@@ -46,10 +46,10 @@
       "rvol": 1.06,
       "sector": "Healthcare",
       "opened_at": "17/12/2026",
-      "days_active": 8,
-      "current_price": NaN,
-      "current_pnl_pct": NaN,
-      "current_value": NaN
+      "days_active": 9,
+      "current_price": 1349.81005859375,
+      "current_pnl_pct": 1.4,
+      "current_value": 1349.81
     },
     {
       "ticker": "ABNB",
@@ -65,10 +65,10 @@
       "rvol": 0.97,
       "sector": "Consumer Discretionary",
       "opened_at": "17/12/2026",
-      "days_active": 8,
-      "current_price": NaN,
-      "current_pnl_pct": NaN,
-      "current_value": NaN
+      "days_active": 9,
+      "current_price": 184.6199951171875,
+      "current_pnl_pct": 1.32,
+      "current_value": 2400.06
     },
     {
       "ticker": "SPOT",
@@ -84,10 +84,10 @@
       "rvol": 1.99,
       "sector": "Communication",
       "opened_at": "17/12/2026",
-      "days_active": 8,
-      "current_price": NaN,
-      "current_pnl_pct": NaN,
-      "current_value": NaN
+      "days_active": 9,
+      "current_price": 621.5999755859375,
+      "current_pnl_pct": 6.78,
+      "current_value": 2486.4
     },
     {
       "ticker": "MA",
@@ -103,10 +103,10 @@
       "rvol": 0.97,
       "sector": "Financials",
       "opened_at": "22/12/2026",
-      "days_active": 3,
-      "current_price": NaN,
-      "current_pnl_pct": NaN,
-      "current_value": NaN
+      "days_active": 4,
+      "current_price": 685.489990234375,
+      "current_pnl_pct": 4.02,
+      "current_value": 2056.47
     },
     {
       "ticker": "SNOW",
@@ -122,10 +122,10 @@
       "rvol": 0.44,
       "sector": "Technology",
       "opened_at": "23/12/2026",
-      "days_active": 2,
-      "current_price": NaN,
-      "current_pnl_pct": NaN,
-      "current_value": NaN
+      "days_active": 3,
+      "current_price": 298.45001220703125,
+      "current_pnl_pct": 1.31,
+      "current_value": 2387.6
     },
     {
       "ticker": "ISRG",
@@ -141,10 +141,10 @@
       "rvol": 0.32,
       "sector": "Healthcare",
       "opened_at": "25/12/2026",
-      "days_active": 0,
-      "current_price": NaN,
-      "current_pnl_pct": NaN,
-      "current_value": NaN
+      "days_active": 1,
+      "current_price": 438.2799987792969,
+      "current_pnl_pct": -0.0,
+      "current_value": 2191.4
     },
     {
       "ticker": "AMZN",
@@ -160,10 +160,10 @@
       "rvol": 0.33,
       "sector": "Consumer Discretionary",
       "opened_at": "25/12/2026",
-      "days_active": 0,
-      "current_price": NaN,
-      "current_pnl_pct": NaN,
-      "current_value": NaN
+      "days_active": 1,
+      "current_price": 274.2099914550781,
+      "current_pnl_pct": -0.0,
+      "current_value": 2467.89
     }
   ],
   "closed_trades": [
@@ -1072,8 +1072,8 @@
   ],
   "benchmark": {
     "start_price": 765.6099853515625,
-    "current_price": 734.4400024414062,
-    "performance_pct": -4.07
+    "current_price": 740.22998046875,
+    "performance_pct": -3.32
   },
-  "last_updated": "25/12/2026"
+  "last_updated": "26/12/2026"
 }
